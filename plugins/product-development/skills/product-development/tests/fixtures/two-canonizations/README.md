@@ -1,6 +1,6 @@
 # Fixture: two canonizations against one feature
 
-The worked example in `references/changes-and-deltas.md` ("Worked example: two parallel changes"), as files. `tests/feature-evolution.bats` runs it with `tests/helpers/deltas.py`.
+The worked example in `references/parallel-changes-example.md` ("Worked example: two parallel changes"), as files. `tests/feature-evolution.bats` runs it with `tests/helpers/deltas.py`.
 
 | Directory | What it holds |
 |-----------|---------------|

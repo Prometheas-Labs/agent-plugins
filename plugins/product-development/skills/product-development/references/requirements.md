@@ -39,7 +39,7 @@ Requirements live at platform level: they describe what the product does regardl
 
 The PRD defines *what*; the TRD defines *how*. Present the PRD for the maintainer's approval before writing the TRD, so no architectural work is wasted if the requirements shift. The TRD, and then the deltas, are approved before User Stories starts. Run the review passes configured for this gate first ([review-configuration.md](review-configuration.md)).
 
-Every PRD and TRD describes a change, including a feature's first version. They describe that change only, never the whole feature: the feature spec holds what the feature does. See `references/changes-and-deltas.md`.
+Every PRD and TRD describes a change, including a feature's first version. They describe that change only, never the whole feature: the feature spec holds what the feature does. Load [Change Shaping](change-shaping.md) for the change's identity and provenance.
 
 ## Tense
 
@@ -56,7 +56,7 @@ The Product Requirements Document describes **what** and **why**.
 1. **Header** — front matter (`type: prd`, `title`, `description`, and the OKF `status` that follows from the path), then the feature ID, the change name, created date, implementation service
 2. **Problem** — what problem this solves, why it matters now
 3. **Goal** — one-sentence summary of the desired outcome
-4. **Provenance** — the shaping document's provenance record, carried forward: current artifacts, affected consumers, compatibility constraints, decisions (who decided what, and when), evidence with the claim each source supports, rejected alternatives, and non-goals and boundaries (the scope and refactors the delivery team must leave out). See `references/changes-and-deltas.md`
+4. **Provenance** — the shaping document's [provenance record](change-shaping.md#provenance), carried forward: current artifacts, affected consumers, compatibility constraints, decisions (who decided what, and when), evidence with the claim each source supports, rejected alternatives, and non-goals and boundaries (the scope and refactors the delivery team must leave out).
 5. **User Stories** — numbered (US-1, US-2, ...) with acceptance criteria per story
 6. **Requirements** — functional (FR-*) and non-functional (NFR-*) in table format with priority (Must/Should/Could). These are the requirements this change adds or revises. Their IDs are the feature's spec-unit IDs: a revised requirement keeps its ID, and a new one takes the next free number for its prefix, so each requirement traces to the unit its delta writes
 7. **Privacy Model** — what data is collected, what is never collected, consent model
@@ -159,7 +159,7 @@ A PRD and a TRD are the record of one change, not living documents. A change to 
 
 - A later revision of the feature is a new change with its own PRD, TRD and deltas, not an edit to an earlier change's documents.
 - PRDs and TRDs have no changelog section. The reason for each change is in the PRD, and the feature log (`references/feature-bundles.md`) records when it was ratified, shipped and canonized.
-- A change that would replace most of a feature's spec units is a fundamental change ([Classifying the work](changes-and-deltas.md#classifying-the-work)).
+- A change that would replace most of a feature's spec units is a fundamental change ([Classifying the work](change-shaping.md#classifying-the-work)).
 
 ## Templates
 

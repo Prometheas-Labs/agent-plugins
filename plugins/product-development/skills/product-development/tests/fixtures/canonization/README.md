@@ -1,6 +1,6 @@
 # Fixture: canonizing a change with a deferral, a change in meaning and a rebase
 
-The worked example in `references/canonization.md`, as files. `tests/canonization.bats` runs it with `tests/helpers/deltas.py`.
+The worked example in `references/canonization-example.md`, as files. `tests/canonization.bats` runs it with `tests/helpers/deltas.py`.
 
 | Directory | What it holds |
 |-----------|---------------|

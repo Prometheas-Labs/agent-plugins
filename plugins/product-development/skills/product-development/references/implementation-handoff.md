@@ -2,7 +2,7 @@
 
 Load this reference when a change's promotion PR merges, or when you check whether its handoff can be sent. It defines what the handoff gives the implementation workflow, when you draft it and when you send it. Terms follow the skill's glossary, [CONTEXT.md](../CONTEXT.md).
 
-The handoff is the boundary between this skill and implementation. Draft it at ratification, and send it once no implementation-level question remains open. Nothing before it implies that implementation may start.
+The handoff is the boundary between this skill and implementation. Draft it at ratification, and send it once the implementation-level check passes. Nothing before it implies that implementation may start.
 
 ## Contents
 
@@ -57,7 +57,7 @@ Link the documents; don't copy them.
 
 An implementation-level question is one the ratified design holds either way, so its answer leaves the design as it was. Record the answer in a PR of its own, which the maintainer approves ([open-question-triage.md](open-question-triage.md)), in the one home that [open-questions.md](open-questions.md#when-a-question-is-answered) gives it.
 
-An answer that changes the meaning of the ratified change is a revision. It is drafted in `shaping/` and ratified again ([changes-and-deltas.md](changes-and-deltas.md#changing-a-ratified-change)), and the handoff waits for it.
+An answer that changes the meaning of the ratified change is a revision. It is drafted in `shaping/` and ratified again ([change-shaping.md](change-shaping.md#changing-a-ratified-change)), and the handoff waits for it.
 
 ## When to draft it
 
@@ -65,17 +65,9 @@ Draft the handoff when the promotion PR merges, from the merge commit, and show 
 
 ## When to send it
 
-Questions can be added after the draft was written, so run the implementation-level check just before sending. Run it from the project root; `<skill-dir>` is the directory that holds this skill's `SKILL.md`, wherever the plugin is installed.
+Questions can be added after the draft was written.
 
-1. Run the check:
-
-   ```bash
-   python3 "<skill-dir>/scripts/open-questions.py" blocking docs/product {feature}/{change} --level implementation
-   ```
-
-   It fails on any open `design`, `implementation` or `none yet` question that names the change without an approved deferral ([open-questions.md](open-questions.md#blocking-level)). On exit 1, fix any error it reports, such as an invalid table, link or target. Work through any questions it lists with the maintainer ([open-question-triage.md](open-question-triage.md)). Then run it again.
-
-   While feature folders written with 0.1.0 await modernization, run it with `--pending`. The check then passes only when the command exits 0 and the maintainer, reading those folders' question tables by hand, finds no question that holds the change ([While modernization is in progress](open-questions.md#while-modernization-is-in-progress)).
+1. Run the [handoff gate in Open-Question Checks](open-question-checks.md) just before sending, including its manual check if 0.1.0 tables are pending.
 2. Add the answers approved since the draft.
 3. List the open release-level questions and record the commit you ran the check on, which is the commit the handoff is sent from. These questions hold the ship decision, not the handoff:
 
@@ -83,12 +75,12 @@ Questions can be added after the draft was written, so run the implementation-le
    python3 "<skill-dir>/scripts/open-questions.py" blocking docs/product {feature}/{change} --level release
    ```
 
-   When a delivery-plan step fires the ship signal, list the questions from the step's check too ([open-questions.md](open-questions.md#the-release-check)).
+   When a delivery-plan step fires the ship signal, list the questions from the step's check too ([Release Check](open-question-checks.md#the-release-check)). While 0.1.0 tables are pending, use the same `--pending` arguments for these reads, and have the maintainer list the release questions that apply from the skipped tables. The list is advisory for the handoff.
 4. Give the handoff to the implementation workflow, for example by filing it as the implementation issue. Filing the issue, posting downstream comments and moving board cards each need the maintainer's approval, whichever workflow does them (`SKILL.md`, GitHub Writes).
 
 ## The ship signal and the release check
 
-The handoff names the project's ship signal, the event that makes the change live, such as the implementation PR merging, a release, or a feature flag reaching everyone. Whoever fires the signal runs [the release check](open-questions.md#the-release-check) first, on the current tree, not on the handoff's list. The implementation workflow may be the one to fire it, so the handoff carries:
+The handoff names the project's ship signal, the event that makes the change live, such as the implementation PR merging, a release, or a feature flag reaching everyone. Whoever fires the signal runs [the release check](open-question-checks.md#the-release-check) first, on the current tree, not on the handoff's list. The implementation workflow may be the one to fire it, so the handoff carries:
 
 - the release check's command for the change, and the rule that the implementation workflow runs it before the merge when merging the implementation PR is the ship signal;
 - when a delivery-plan step fires the signal, the step's check as well, `roadmap.md#<step>`, with the step taken from the ship signal the handoff names;
@@ -163,7 +155,7 @@ New code for this change carries `@feature {feature}`, or sits under `features/{
 
 <If a delivery-plan step fires the ship signal: roadmap.md#<step>, the step the signal executes.> This signal executes the delivery-plan step `roadmap.md#<step>`, so run both checks: the change's, above, and the step's, `python3 "<skill-dir>/scripts/open-questions.py" blocking docs/product roadmap.md#<step> --level release`. Both must exit 0.
 
-<If any feature folder written with 0.1.0 still awaits modernization:> Run each check with one `--pending` for each feature folder written with 0.1.0 still awaiting modernization: <the folders>. The checks skip their 0.1.0 rows, so the maintainer reads the 0.1.0 question tables in those folders by hand: before sending, to list any open release question that applies below, and again before firing. Each check passes only when it exits 0 and the maintainer, after triaging any question that might hold the change or the step, finds none that does. See the skill's `references/open-questions.md#while-modernization-is-in-progress`.
+<If any feature folder written with 0.1.0 still awaits modernization:> Run each check with one `--pending` for each feature folder written with 0.1.0 still awaiting modernization: <the folders>. The checks skip their 0.1.0 rows, so the maintainer reads the 0.1.0 question tables in those folders by hand: before sending, to list any open release question that applies below, and again before firing. Each check passes only when it exits 0 and the maintainer, after triaging any question that might hold the change or the step, finds none that does. See the skill's `references/open-question-checks.md#pending-010-tables`.
 
 Open release-level questions, as of `<sha>`, the commit this handoff was sent from<, from both checks when a step fires the signal><, and from the 0.1.0 question tables the maintainer reviewed by hand in the folders still awaiting modernization>:
 
@@ -172,69 +164,4 @@ Open release-level questions, as of `<sha>`, the commit this handoff was sent fr
 When the signal fires, record it, with its evidence, in a Shipped entry in `docs/product/features/{feature}/log.md`.
 ````
 
-## Example: a feature's first change
-
-Promotion PR #87, merge commit `4f2a9c1`, ratified `event-invitations`, the first change of the `shared-calendars` feature. The feature has no shipped spec yet, so its feature overview is metadata-only.
-
-One implementation-level question holds the draft: TRD OQ-1, whether the in-app inbox polls for invitations or the server pushes them. The ratified design holds either way. A spike answers it: the server pushes them. With the maintainer's approval, PR #91 writes the answer into the TRD's Inbox delivery section and removes the row; it merges as `9b1e07d`.
-
-The implementation-level check now exits 0 on `9b1e07d`, and with the maintainer's approval the handoff is filed as the implementation issue. It pins the ratified documents to `4f2a9c1` and the answer to `9b1e07d`:
-
-````markdown
-# Handoff: shared-calendars/event-invitations
-
-An organizer invites people to an event and sees each response: the first version of shared calendars.
-
-Ratified by promotion PR #87, merge commit `4f2a9c1`. Read the ratified documents below at that commit; later answers are linked at their own commits.
-
-## The ratified change
-
-- PRD: `docs/product/features/shared-calendars/changes/event-invitations/PRD.md`
-- TRD: `docs/product/features/shared-calendars/changes/event-invitations/TRD.md`
-- Deltas: `docs/product/features/shared-calendars/changes/event-invitations/deltas/shared-calendars-spec.delta.md` and `docs/product/features/shared-calendars/changes/event-invitations/deltas/invitations.delta.md`
-- Deltas against other features: none
-
-## Stories and scenarios
-
-- `docs/product/features/shared-calendars/changes/event-invitations/stories/US-001-respond-to-invitation.md`
-- `docs/product/features/shared-calendars/changes/event-invitations/scenarios/invitation-responses.feature`
-- Removed: none
-- App-local: none
-
-## Affected feature spec
-
-This is the feature's first change, so there is no shipped spec yet.
-
-- `docs/product/features/shared-calendars/shared-calendars-spec.md`: metadata-only; rewritten by `docs/product/features/shared-calendars/changes/event-invitations/deltas/shared-calendars-spec.delta.md`, whose `DOCUMENT` entry completes it.
-- `invitations.md`: not yet written; see `docs/product/features/shared-calendars/changes/event-invitations/deltas/invitations.delta.md`. Its `DOCUMENT` entry and added units, FR-01 and FR-02, write the invitations facet spec.
-
-## Answers since ratification
-
-- TRD OQ-1, `docs/product/features/shared-calendars/changes/event-invitations/TRD.md#oq-1` at `4f2a9c1`, poll or push: answered in the TRD's Inbox delivery section at `9b1e07d`, PR #91. The server pushes new invitations.
-
-## Foundation documents
-
-- Constitution v1.0.0: `docs/product/constitution.md`
-- Vision v1.0.0: `docs/product/vision.md`
-
-## Boundaries
-
-Reminders are not part of this change.
-
-## Feature tags
-
-New code for this change carries `@feature shared-calendars`, or sits under `features/shared-calendars/` when the file can't hold a comment. The feature-tag check validates only that referenced feature IDs exist; reviewers verify this mapping.
-
-## Ship signal
-
-Release 3.0 reaching all users. Before widening the release to everyone, run `python3 "<skill-dir>/scripts/open-questions.py" blocking docs/product shared-calendars/event-invitations --level release`; it must exit 0.
-
-Open release-level questions, as of `9b1e07d`, the commit this handoff was sent from:
-
-- `docs/product/features/shared-calendars/changes/event-invitations/PRD.md#oq-1`: Does release 3.0 wait until invitation emails are translated into every supported language?
-- `docs/product/open-questions.md#oq-1`: Must invitation emails meet each region's rules for sender addresses before they go out?
-
-When the signal fires, record it, with its evidence, in a Shipped entry in `docs/product/features/shared-calendars/log.md`.
-````
-
-The skill's test fixture, `tests/fixtures/handoff/`, holds the bundle as the promotion PR left it, and `tests/lifecycle-review-handoff.bats` runs the send condition on it.
+For an optional example, see [a filled handoff for a feature's first change](implementation-handoff-example.md).

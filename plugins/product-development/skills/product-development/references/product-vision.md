@@ -223,7 +223,7 @@ If the old vision has an Open Questions table, do this for each live question in
 3. Rebase the row's outgoing relative links so they resolve from its new document. Point a bare `#oq-N` link, which meant a row in the vision, at that question's new row.
 4. Update every link that pointed at `vision.md#oq-N`, such as a `Deferred from` back-link, to the new row.
 
-Then regenerate the index from the project root, in that PR. Give the command one `--pending` for each feature folder written with 0.1.0 that awaits modernization ([While modernization is in progress](open-questions.md#while-modernization-is-in-progress)). `<skill-dir>` is the directory that holds this skill's `SKILL.md`.
+Then regenerate the index from the project root, in that PR. Give the command one `--pending` for each feature folder written with 0.1.0 that awaits modernization ([While modernization is in progress](open-question-conversion.md)). `<skill-dir>` is the directory that holds this skill's `SKILL.md`.
 
 ```bash
 python3 "<skill-dir>/scripts/open-questions.py" index docs/product

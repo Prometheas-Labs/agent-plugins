@@ -1,27 +1,23 @@
 # Open Questions
 
-Load this reference when you record, defer, answer or check an open question in any product document, or regenerate the open-questions index. Terms follow the skill's glossary, [CONTEXT.md](../CONTEXT.md).
+Load this reference when you record, defer or answer an open question in any product document, or regenerate the open-questions index. Terms follow the skill's glossary, [CONTEXT.md](../CONTEXT.md).
 
 An open question is an unchecked assumption or an undecided choice. Record it in the one document it concerns, with what it blocks and how it will be answered. Every question carries a blocking level, so a question that stops ratification looks different from one that can wait until after launch.
 
-This reference defines what the checks read. The ratification and handoff workflows run the design-level and implementation-level checks, and [the release check](#the-release-check) is below. [open-question-triage.md](open-question-triage.md) says how the maintainer works through the questions they find.
+This reference defines what the checks read. To run a gate, load [Open-Question Checks](open-question-checks.md). [open-question-triage.md](open-question-triage.md) says how the maintainer works through the questions they find.
 
 ## What each question records
 
 ### Blocking level
 
-What the question holds back, and when that is checked:
+Choose the level by what the question holds back. Gate timing and pass conditions are in [Open-Question Checks](open-question-checks.md).
 
-| Blocking level | Blocks | Checked |
-|----------------|--------|---------|
-| `design` | Ratification of the change | When the promotion PR is prepared, and again just before it merges |
-| `implementation` | Sending the handoff | Before the handoff is sent |
-| `release` | The ship decision, or a step in the delivery plan | Before the ship signal fires, or before the step is executed ([The release check](#the-release-check)) |
-| `none yet` | Nothing yet | Must be classified before the change's next check |
-
-A check passes when no open question that names its target sits at the checked level or an earlier one, and none is `none yet`. An approved deferral satisfies the check.
-
-A `design` question that is still open at the handoff fails that check too. The change was ratified with its design questions settled or deferred, so this one was added later and needs a decision before work goes on.
+| Blocking level | Blocks |
+|----------------|--------|
+| `design` | Ratification of the change |
+| `implementation` | Sending the handoff |
+| `release` | The ship decision, or a step in the delivery plan |
+| `none yet` | Unclassified. Classify it before the next check. |
 
 ### Resolution method
 
@@ -159,7 +155,7 @@ python3 "<skill-dir>/scripts/open-questions.py" check docs/product
 python3 "<skill-dir>/scripts/open-questions.py" blocking docs/product shared-calendars/invite-expiry --level design
 ```
 
-Run the commands from the project root. `<skill-dir>` is the directory that holds this skill's `SKILL.md`, wherever the plugin is installed. The script stays there, since `scripts/init.sh` copies no scripts into the project. While feature folders written with 0.1.0 await modernization, every command takes `--pending` ([While modernization is in progress](#while-modernization-is-in-progress)).
+Run the commands from the project root. `<skill-dir>` is the directory that holds this skill's `SKILL.md`, wherever the plugin is installed. The script stays there, since `scripts/init.sh` copies no scripts into the project. While feature folders written with 0.1.0 await modernization, every command takes `--pending` ([Pending 0.1.0 Open Questions](open-question-conversion.md)).
 
 Every command first validates the tables and refuses to continue on any of these:
 
@@ -175,53 +171,6 @@ Regenerate the index in the same PR that adds, defers, answers or moves a questi
 - adds an `## Index` section at the end of a register without the markers;
 - copies each question's text, with its relative links rewritten to resolve from the register;
 - refuses to run if a link in the index would not resolve, to its file or to the heading or HTML anchor it names.
-
-## The release check
-
-Run it before the ship signal fires for a ratified change, and before a step in the delivery plan is executed:
-
-```bash
-# Before a change's ship signal fires.
-python3 "<skill-dir>/scripts/open-questions.py" blocking docs/product {feature}/{change} --level release
-
-# Before a delivery-plan step is executed.
-python3 "<skill-dir>/scripts/open-questions.py" blocking docs/product roadmap.md#<step> --level release
-```
-
-- The check passes when the command exits 0. On exit 1, fix any error it reports, such as an invalid table, link or target. Work through any questions it lists with the maintainer ([open-question-triage.md](open-question-triage.md)). Then run it again.
-- When a delivery-plan step fires a change's ship signal, both checks must pass.
-- Whoever fires the ship signal runs the check, on the current tree. When merging the implementation PR is the ship signal, the implementation workflow runs it before that merge.
-- While feature folders written with 0.1.0 await modernization, exit 0 is [not enough](#while-modernization-is-in-progress).
-
-## While modernization is in progress
-
-Until the last feature folder written with 0.1.0 is converted ([modernization.md](modernization.md)), the folders still in that layout hold 0.1.0 question tables, which fail every command. Until then, run every command, the gates' `blocking` checks included, with one `--pending` for each folder still in the 0.1.0 layout:
-
-```bash
-python3 "<skill-dir>/scripts/open-questions.py" blocking --pending {unconverted} docs/product {feature}/{change} --level design
-```
-
-**A gate passes only when both hold**, at ratification, the handoff and the release check:
-
-1. The check exits 0.
-2. The maintainer reads the question tables still in the 0.1.0 format, in each pending folder's `PRD.md` and `TRD.md`, and finds no question that holds the target. The maintainer triages any that might ([open-question-triage.md](open-question-triage.md)).
-
-The second step is needed because the commands skip those rows. They are missing from `blocking`'s output, from the generated index and from the triage workflow's listing.
-
-What the commands do with `--pending`:
-
-| Content | Handling |
-|---------|----------|
-| Everything outside the pending folders, converted folders included | Validated in full: tables, question links and the index |
-| A table in a pending folder | Not validated |
-| A row in a table still in the 0.1.0 format | Skipped |
-| A valid row in a pending folder | Counts: it is indexed, and `blocking` sees it |
-| A question link, or a Blocks target that names a document, between a pending folder and anything outside the pending folders, in either direction | Checked |
-| A question link or Blocks target between pending folders, or within one | Not validated where it stands. A link that a valid row puts in the generated index must still resolve, or `index` and `check` refuse to run. |
-
-The commands refuse, with exit status 2, a `--pending` that names a folder not in the 0.1.0 layout. That is a folder with a feature overview, `{feature}-spec.md`, or a `changes/` directory, one with no `PRD.md`, or one whose `PRD.md` or `TRD.md` has front matter. `scripts/okf-profile.py` takes the same `--pending` ([okf-profile.md](okf-profile.md#checks)).
-
-After the last conversion, run the commands without `--pending`.
 
 ## Worked example
 

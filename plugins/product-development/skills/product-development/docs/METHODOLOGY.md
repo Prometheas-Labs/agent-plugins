@@ -39,7 +39,7 @@ A feature lives in its own feature bundle, `docs/product/features/{feature}/`, i
 
 ### Lifecycle of a change
 
-1. **Shaping.** The change is drafted in `shaping/{feature}--{change}/`. Its shaping document and PRD record why it is being made and on what evidence ([provenance](../references/changes-and-deltas.md#provenance)). A change to an existing feature names it with `x-amends: {feature}`, and the ratified feature spec stays in force while the change is worked out.
+1. **Shaping.** The change is drafted in `shaping/{feature}--{change}/`. Its shaping document and PRD record why it is being made and on what evidence ([provenance](../references/change-shaping.md#provenance)). A change to an existing feature names it with `x-amends: {feature}`, and the ratified feature spec stays in force while the change is worked out.
 2. **Ratification.** After the overlap check, the maintainer merges the promotion PR. The change moves to `features/{feature}/changes/{change}/`.
 3. **Implementation.** The handoff gives the ratified change to the implementation workflow, `delivery-engineering` or the project's own. This skill writes no implementation plan.
 4. **Shipped.** Each project names its ship signal, the event that makes a change live. When it fires, a Shipped entry in the feature log records the evidence, so the state survives a restart. The change stays in `changes/{change}/`.
@@ -68,10 +68,10 @@ An execution plan describes how one piece of work gets done and goes stale once 
 
 Two changes to one feature can be in flight together. Two checks keep the second from silently overwriting the first:
 
-- The [overlap check](../references/changes-and-deltas.md#overlap-check), when a promotion PR is prepared and again just before it merges, finds other in-flight changes that touch the same spec units or add a unit with the same ID. The maintainer orders or combines them.
-- The [base check](../references/changes-and-deltas.md#base-check), at canonization and again just before the canonization PR merges, compares each recorded base text with the latest feature spec. If the spec has drifted, the delta is rebased first, and the maintainer confirms any change in meaning.
+- The [overlap check](../references/delta-checks.md#overlap-check), when a promotion PR is prepared and again just before it merges, finds other in-flight changes that touch the same spec units or add a unit with the same ID. The maintainer orders or combines them.
+- The [base check](../references/delta-checks.md#base-check), at canonization and again just before the canonization PR merges, compares each recorded base text with the latest feature spec. If the spec has drifted, the delta is rebased first, and the maintainer confirms any change in meaning.
 
-`changes-and-deltas.md` walks through [two parallel changes](../references/changes-and-deltas.md#worked-example-two-parallel-changes), and the skill's test fixture runs them.
+The optional [two parallel changes example](../references/parallel-changes-example.md) walks through both checks, and the skill’s test fixture runs it.
 
 ## Evolution Strategies
 
@@ -142,6 +142,6 @@ The feature log replaces the changelog tables that PRDs and TRDs used to end wit
 
 A change to requirements, stories or scenarios is drafted in `shaping/{feature}--{change}/` and ratified by a promotion PR, like a new feature. Only edits that don't change meaning (typos, links, clarifications) go directly into ratified documents.
 
-When discovery finds that proposed work may touch an existing feature, classify it before shaping, as [changes-and-deltas.md](../references/changes-and-deltas.md#classifying-the-work) describes. Discovery is not approval: nothing changes the feature spec until a change is ratified and ships.
+When discovery finds that proposed work may touch an existing feature, classify it before shaping, as [change-shaping.md](../references/change-shaping.md#classifying-the-work) describes. Discovery is not approval: nothing changes the feature spec until a change is ratified and ships.
 
 Constitution and vision changes follow Immutable + Supersede instead.

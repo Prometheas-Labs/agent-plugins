@@ -4,7 +4,7 @@ Load this reference when a project tracks its changes on a board, such as GitHub
 
 ## The model
 
-The board shows each change's change state. The states, and where each one comes from, are defined in [changes-and-deltas.md](changes-and-deltas.md#change-states); this table repeats them without the OKF column:
+The board shows each change's change state. The states, and where each one comes from, are defined in [change-shaping.md](change-shaping.md#change-states); this table repeats them without the OKF column:
 
 | State | Where the change sits | Signal |
 |-------|----------------------|--------|
@@ -68,7 +68,7 @@ Every board write needs the maintainer's approval: adding an item, setting or co
 
 Each change has one board item, an issue or a draft item, never its promotion PR. The canonization PR and the implementation PRs aren't the change's item either.
 
-- **Title.** The item's title starts with the change's identity, `{feature}/{change}` ([changes-and-deltas.md](changes-and-deltas.md#naming)), such as `shared-calendars/invite-expiry`, so a drift check can match items to changes. An idea's item starts with the idea's ID; when the idea becomes a change, the item is retitled.
+- **Title.** The item's title starts with the change's identity, `{feature}/{change}` ([change-shaping.md](change-shaping.md#naming)), such as `shared-calendars/invite-expiry`, so a drift check can match items to changes. An idea's item starts with the idea's ID; when the idea becomes a change, the item is retitled.
 - **Field.** A single-select field, "Spec state", holds the state. Its options are the seven states, in the order of [The model](#the-model).
 
 **A promotion PR never closes the change's issue.** A merged promotion PR means Ratified, not done, so the issue stays open until the change is Canonized or Dropped.

@@ -11,7 +11,7 @@ The decision lands in the change's TRD, with an ADR when it is consequential. Un
 State the decision in one sentence, then:
 
 - the requirements it serves, by ID (`FR-*`, `NFR-*`);
-- the constraints it must meet: constitutional principles, the approved vision, existing ADRs, and the compatibility constraints in the change's provenance record ([changes-and-deltas.md](changes-and-deltas.md#provenance));
+- the constraints it must meet: constitutional principles, the approved vision, existing ADRs, and the compatibility constraints in the change's provenance record ([change-shaping.md](change-shaping.md#provenance));
 - what it does not decide.
 
 Decide only what this change needs. A choice that belongs to later work, such as the data model of a feature not yet shaped, stays out: record it as an open question or a downstream comment ([downstream-comments.md](downstream-comments.md)) rather than importing a model the change doesn't need.
@@ -52,4 +52,4 @@ Write an ADR as well when the decision is consequential: hard to reverse, surpri
 
 ## After ratification
 
-A tech decision that changes the meaning of a ratified TRD is a revision of the change, drafted in `shaping/` ([changes-and-deltas.md](changes-and-deltas.md#changing-a-ratified-change)). A choice the ratified TRD leaves open belongs to the implementation workflow.
+A tech decision that changes the meaning of a ratified TRD is a revision of the change, drafted in `shaping/` ([change-shaping.md](change-shaping.md#changing-a-ratified-change)). A choice the ratified TRD leaves open belongs to the implementation workflow.
