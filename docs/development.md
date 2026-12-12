@@ -167,6 +167,26 @@ nix develop -c bats plugins/branch-guard/tests
 git diff --check
 ```
 
+### Continuous Integration
+
+`.github/workflows/tests.yml` runs every Bats suite and the docs linter above
+on each pull request, whatever its base branch, and on pushes to `main`. Each
+command gets its own job through `nix develop`, using the flake's pinned tool
+versions. The job name identifies the command that failed. A new commit
+cancels its pull request's superseded run. Pushes to `main` run independently.
+`git diff --check` is a local whitespace check.
+
+To add a suite, put its `nix develop -c bats <path>` command in the block above
+and add `bats <path>` to the workflow's `command` matrix. Use a repository-relative
+path to a `.bats` file or a directory containing `.bats` files directly. Keep
+each matrix entry to a program and a path without spaces. The **CI command
+list** job checks that both lists contain the same commands. Run it locally
+with `nix develop -c python3 .github/scripts/check-ci-commands.py`.
+
+Third-party actions in the workflow are pinned to full commit SHAs, with the
+release tag in a trailing comment. To update one, look up the new release's
+commit with `gh api repos/<owner>/<action>/commits/<tag> --jq .sha`.
+
 ## Repository Structure
 
 ```text
@@ -176,6 +196,8 @@ agent-plugins/
 ├── .agents/plugins/marketplace.json
 ├── .claude-plugin/marketplace.json
 ├── .github/plugin/marketplace.json
+├── .github/scripts/check-ci-commands.py
+├── .github/workflows/tests.yml
 ├── docs/
 │   └── adr/                  ← architecture decision records
 ├── tests/marketplace-package.bats
