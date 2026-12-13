@@ -17,10 +17,7 @@ Before step 1, if `docs/product/` lacks the 0.2.0 scaffold, run `"<skill-dir>/sc
 
 ### When the project used version 0.1.0
 
-A project can mix 0.1.0 feature folders with undocumented features. Prepare the other files 0.1.0 left as modernization's setup describes ([modernization.md](modernization.md#before-step-1)):
-
-- **Before seeding, reconcile `docs/product/AGENTS.md` and `docs/product/README.md`** when they are present, in the retrofit PR or a PR of its own before it. `scripts/init.sh` keeps them, and their 0.1.0 instructions still tell agents to edit PRDs in place under `features/`.
-- **Before the retrofit PR's profile check, prepare a 0.1.0 constitution and vision** when the project has them. They have no front matter until that setup adds it, so the check fails on them. Give both front matter ([okf-profile.md](okf-profile.md#front-matter)), and split a 0.1.0 vision in its own PR ([product-vision.md](product-vision.md#splitting-an-existing-vision)). Then regenerate the indexes, since the front matter moves both into the root index.
+A project can mix 0.1.0 feature folders with undocumented features. Load [0.1.0 upgrade preparation](upgrade-preparation.md) for the project files. Follow the modernization procedure only when doing the separate folder conversion.
 
 ## The four steps
 
@@ -67,11 +64,11 @@ Each approved feature goes to one of three places:
 | `shaping/` | Has behavior that needs to be written up and ratified |
 | `ideas/` | Is only a direction: half-built work behind a flag that is off, or an intent the maintainer has not committed to |
 
-**Modernization.** Follow [modernization.md](modernization.md), one feature folder at a time. The retrofit writes nothing for it; the retrofit PR lists it with its lens evidence, a starting point for modernization's accounting.
+**Modernization.** List the feature in the retrofit PR with its lens evidence, and write no product documents for it in this PR. Use that evidence when the separate [modernization](modernization.md) workflow converts the folder.
 
-**`shaping/`.** Start `shaping/{feature}--{change}/` with a shaping document that writes up the behavior as the feature's first change, named for what it delivers ([changes-and-deltas.md](changes-and-deltas.md#naming)).
+**`shaping/`.** Start `shaping/{feature}--{change}/` with a shaping document that writes up the behavior as the feature's first change, named for what it delivers ([change-shaping.md](change-shaping.md#naming)).
 
-- Its provenance record ([changes-and-deltas.md](changes-and-deltas.md#provenance)) carries the lens evidence: the packages and API surfaces the behavior spans under Current artifacts, and the tests, pull requests and prior specs under Evidence, each linked. It names no list of code files.
+- Its provenance record ([change-shaping.md](change-shaping.md#provenance)) carries the lens evidence: the packages and API surfaces the behavior spans under Current artifacts, and the tests, pull requests and prior specs under Evidence, each linked. It names no list of code files.
 - A prior spec in another format is quoted or linked as evidence; it is not a requirement.
 - From there the change follows the lifecycle: PRD, TRD, stories and scenarios drafted and approved in `shaping/`, then its promotion PR.
 
@@ -85,7 +82,7 @@ Each approved feature goes to one of three places:
 
 Questions the maintainer can't answer yet go to the shaping document they concern, or to the register, `docs/product/open-questions.md`, with a blocking level and a resolution method ([open-questions.md](open-questions.md#homes)).
 
-Retiring any existing document, such as a Spec Kit spec, an OpenSpec change or a design file, needs the maintainer's approval, under the modernization guide's rules ([modernization.md](modernization.md#7-retire-artifacts-with-approval)). A prior spec of shipped behavior therefore stays until canonization puts its content in the feature spec; a plan or design file can retire once its content is in a shaping document, an ADR or a feature log.
+Before retiring any existing document, such as a Spec Kit spec, an OpenSpec change or a design file, follow the [artifact retirement rules](artifact-retirement.md). For a prior spec of shipped behavior, canonization must first put its content in the feature spec.
 
 ## Large codebases
 
@@ -211,12 +208,12 @@ Return candidate features with evidence: each scope or pull request, its commit 
 
 The retrofit PR writes the seeded ideas, shaping documents and research notes, and lists each feature routed to modernization. Opening it waits for the maintainer's approval, like every write to GitHub (`SKILL.md`, GitHub Writes), and the maintainer merges it. Its body lists each approved feature with its destination and records the maintainer's approval of the inventory; the inventory itself is deleted.
 
-Prepare a 0.1.0 constitution and vision first, since the profile check fails without their front matter ([When the project used version 0.1.0](#when-the-project-used-version-010)). Then, from the project root:
+If present, prepare the 0.1.0 constitution and vision first, as [0.1.0 upgrade preparation](upgrade-preparation.md) requires. Then, from the project root:
 
 1. Regenerate both indexes, the bundle's and the open-questions index ([open-questions.md](open-questions.md#the-index-generator)). A question recorded during the retrofit leaves the open-questions index stale until then.
 2. Run the checks: the profile check, the pinned upstream validator ([okf-profile.md](okf-profile.md#checks)) and the open-questions check.
 
-Give each command except the validator one `--pending` for each 0.1.0 feature folder awaiting modernization, as [modernization.md](modernization.md#how-it-runs) describes:
+Give each command except the validator one `--pending` for each 0.1.0 feature folder awaiting modernization, as [0.1.0 upgrade preparation](upgrade-preparation.md) describes:
 
 ```bash
 python3 "<skill-dir>/scripts/okf-profile.py" index --pending {unconverted} docs/product

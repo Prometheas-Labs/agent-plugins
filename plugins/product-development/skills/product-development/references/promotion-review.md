@@ -23,7 +23,7 @@ Say "No findings" for a section with none. Do not edit the PR.
 ### Authority
 
 - [ ] Shaping content is not treated as binding. No ratified document cites a shaping document, an idea or a spike as the authority for a requirement. Links into `shaping/` are deferral targets or provenance, never requirements. ADRs and contracts the shaping document linked keep their own authority.
-- [ ] The shaping document moves with the change or is absorbed into the PRD, and the PRD keeps the provenance record ([changes-and-deltas.md](changes-and-deltas.md#provenance)).
+- [ ] The shaping document moves with the change or is absorbed into the PRD, and the PRD keeps the provenance record ([change-shaping.md](change-shaping.md#provenance)).
 - [ ] No document says code, a spike or a prototype admits the spec. Behavior that exists only in code still enters through this PR.
 - [ ] Outside `changes/{change}/`, the PR deletes the change's shaping directory and touches only:
   - the Ratified entry in the feature log;
@@ -48,13 +48,13 @@ Say "No findings" for a section with none. Do not edit the PR.
 
 ### Scope
 
-- [ ] The change does not duplicate an existing feature. Compare it with the feature overviews under `features/`; work on an existing feature is a change to that feature's bundle, never a new one beside it ([changes-and-deltas.md](changes-and-deltas.md#classifying-the-work)).
+- [ ] The change does not duplicate an existing feature. Compare it with the feature overviews under `features/`; work on an existing feature is a change to that feature's bundle, never a new one beside it ([change-shaping.md](change-shaping.md#classifying-the-work)).
 - [ ] The change does not silently expand. Every unit and every facet spec it writes traces to a PRD requirement inside the approved design, and none crosses the provenance record's non-goals and boundaries.
 - [ ] The overlap report is in the PR, current for its head, and every overlap carries the maintainer's ordering or combination.
 
 ### Open questions and foundation
 
-- [ ] The design-level check passed, and each deferral it relied on records a target and an approval ([open-questions.md](open-questions.md#deferral)).
+- [ ] The [design-level check](open-question-checks.md) passed, and each deferral it relied on records a target and an approval. For missing or invalid records, consult the [deferral procedure](open-questions.md#deferral).
 - [ ] The PR lists what is still open at the implementation and release levels.
 - [ ] The PRD's Constitution Alignment and Vision Alignment sections cite the current approved versions.
 

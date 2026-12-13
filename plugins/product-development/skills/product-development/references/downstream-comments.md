@@ -8,7 +8,7 @@ The skill drafts comments for downstream owners. Posting waits for the maintaine
 
 Look in:
 
-- the **Affected consumers** row of the change's provenance record ([changes-and-deltas.md](changes-and-deltas.md#provenance));
+- the **Affected consumers** row of the change's provenance record ([change-shaping.md](change-shaping.md#provenance));
 - the ruling on an open question during triage ([open-question-triage.md](open-question-triage.md)), especially a deferral to work owned outside `docs/product/`;
 - dependency tables and links to issues in the PRD and TRD;
 - the overlap report, when the ordering the maintainer chose delays another owner's change.

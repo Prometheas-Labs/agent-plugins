@@ -106,7 +106,7 @@ Tags are open: each product names its facets in its own words. A starter set for
 
 ## Status
 
-OKF `status` mirrors the path; the path is the authority (ADR 0001, stage directories carry authority). For the stage directories, use the tables in [feature-bundles.md](feature-bundles.md#the-product-bundle) and [changes-and-deltas.md](changes-and-deltas.md#change-states). The rest of the bundle follows the same rule: archives are `deprecated`, everything current outside `ideas/` and `shaping/` is `stable`.
+OKF `status` mirrors the path; the path is the authority (ADR 0001, stage directories carry authority). For the stage directories, use the tables in [feature-bundles.md](feature-bundles.md#the-product-bundle) and [change-shaping.md](change-shaping.md#change-states). The rest of the bundle follows the same rule: archives are `deprecated`, everything current outside `ideas/` and `shaping/` is `stable`.
 
 | Path | OKF `status` |
 |------|--------------|
@@ -125,7 +125,7 @@ Every directory in the bundle has a generated `index.md`; an empty directory's i
 python3 "<skill-dir>/scripts/okf-profile.py" index docs/product
 ```
 
-`<skill-dir>` is the directory that holds this skill's `SKILL.md`, wherever the plugin is installed. The script path resolves from there; the bundle path, `docs/product`, resolves from the project root. While feature folders written with 0.1.0 await modernization, add one `--pending` for each, so the generator writes no index into them ([Checks](#checks), [While modernization is in progress](open-questions.md#while-modernization-is-in-progress)).
+`<skill-dir>` is the directory that holds this skill's `SKILL.md`, wherever the plugin is installed. The script path resolves from there; the bundle path, `docs/product`, resolves from the project root. While feature folders written with 0.1.0 await modernization, add one `--pending` for each, so the generator writes no index into them ([Checks](#checks), [While modernization is in progress](open-question-conversion.md)).
 
 Run it in every pull request that adds, moves, renames or removes a document, or changes a title or description, and commit the result. Don't edit an index by hand; the freshness check fails on any difference.
 
@@ -174,7 +174,7 @@ While a project is being modernized, the feature folders written with 0.1.0 that
 | `check --pending {unconverted} docs/product` | Skips only those folders, naming each one it skips, and checks everything else in full: the root, the files directly in `features/`, the feature being converted and every feature converted earlier |
 | `index --pending {unconverted} docs/product`, with or without `--check` | Skips the same folders, so regenerating the indexes writes nothing into a folder not yet converted. `features/index.md` still lists it. |
 
-The script refuses a `--pending` that names a folder not in the 0.1.0 layout. `scripts/open-questions.py` takes the same `--pending`, and [open-questions.md](open-questions.md#while-modernization-is-in-progress) says which folders count as that layout.
+The script refuses a `--pending` that names a folder not in the 0.1.0 layout. `scripts/open-questions.py` takes the same `--pending`, and [Pending 0.1.0 Open Questions](open-question-conversion.md) says which folders count as that layout.
 
 The scoped commands are for the transition only: after the last conversion, the whole-bundle profile check and the validator run in CI ([modernization.md](modernization.md#finishing-the-modernization-pr)).
 

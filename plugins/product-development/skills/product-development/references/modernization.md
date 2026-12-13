@@ -12,14 +12,12 @@ Until the last folder is converted, the folders still in the 0.1.0 layout fail t
 
 - The commands skip only the feature folders they name and check everything else, the features converted earlier included.
 - Never name the folder being converted, or one converted earlier: both scripts refuse a folder that is not in the 0.1.0 layout.
-- The gates run the same way meanwhile, and a gate needs more than exit 0: the maintainer also reads the question tables the commands skip and finds no question that holds the target ([While modernization is in progress](open-questions.md#while-modernization-is-in-progress)).
+- The gates run the same way meanwhile, and a gate needs more than exit 0: the maintainer also reads the question tables the commands skip and finds no question that holds the target ([pending-table gate](open-question-checks.md#pending-010-tables)).
 - After the last conversion nothing is pending, and the whole bundle is checked ([Finishing the modernization PR](#finishing-the-modernization-pr)).
 
 ### Before step 1
 
-- **Set up the bundle.** If `docs/product/` lacks the 0.2.0 scaffold, run `"<skill-dir>/scripts/init.sh" .` from the project root; it never overwrites.
-- **Prepare the foundation documents.** The constitution and vision gain front matter as [okf-profile.md](okf-profile.md#front-matter) describes; a 0.1.0 vision is split as [product-vision.md](product-vision.md#splitting-an-existing-vision) describes, in its own PR.
-- **Reconcile `docs/product/AGENTS.md` and `docs/product/README.md`.** 0.1.0 installed both, so `scripts/init.sh` skips them, and it never overwrites them: their 0.1.0 instructions still send a new PRD to the feature folder and say to edit PRDs and TRDs in place with a changelog. Rewrite each from the current template, `templates/AGENTS.md.tmpl` and `templates/README.md.tmpl`, keeping the project's own guidance, such as conventions or notes added after setup. Do this in the first modernization PR, or in a PR of its own before it.
+- Follow [0.1.0 upgrade preparation](upgrade-preparation.md) for the scaffold, foundation and guidance files.
 - **Gather the folder's material:** its `PRD.md`, `TRD.md`, `stories/` and `scenarios/`; surface-specific scenarios under `apps/{surface}/docs/features/{feature}/scenarios/`; plans and design documents under `docs/plans/` that concern the feature; decision ledgers from spikes; engineering notes; and the code, its tests and release history, which show what shipped.
 - **Account for each requirement** in the original documents, with evidence from the code, tests or releases: shipped as written, shipped but different from the documents (a mismatch, step 3), or never shipped (step 4). Ask the maintainer where the evidence is thin. The accounting goes in the modernization PR's body.
 
@@ -28,7 +26,7 @@ Until the last folder is converted, the folders still in the 0.1.0 layout fail t
 The folder stays unconverted: leave it as it is, named with `--pending` in every check, until the maintainer rules where its originals are preserved. There is no feature spec to derive and no bundle to archive into, because a feature bundle exists only from its first ratified change ([feature-bundles.md](feature-bundles.md#feature-bundle-layout)), so step 1's archive and step 4's `x-amends` and archive links have nothing to point at.
 
 - Nothing retires or rewrites its originals: they are kept byte for byte, like every folder's.
-- Once the maintainer has ruled, the folder's requirements go through shaping as the feature's first change ([changes-and-deltas.md](changes-and-deltas.md#naming)): a shaping document with no `x-amends`, and deltas with no existing spec as their base, each writing its facet spec from a `DOCUMENT` entry ([changes-and-deltas.md](changes-and-deltas.md#deltas)).
+- Once the maintainer has ruled, the folder's requirements go through shaping as the feature's first change ([change-shaping.md](change-shaping.md#naming)): a shaping document with no `x-amends`, and deltas with no existing spec as their base, each writing its facet spec from a `DOCUMENT` entry ([changes-and-deltas.md](changes-and-deltas.md#deltas)).
 - Until then the whole-bundle check cannot pass, so the PR body lists the folder as an open decision.
 
 ## The seven steps
@@ -81,7 +79,7 @@ Each ruling becomes a feature-log entry, a Decision entry with the mismatch, the
 
 ### 4. Carry the unbuilt work forward
 
-Requirements that never shipped become one change in `shaping/`, with deltas against the new spec: `shaping/{feature}--{change}/`, named for what the change delivers. Its shaping document carries `x-amends: {feature}`, quotes each carried-forward requirement as written, links the archived originals and holds the provenance record ([changes-and-deltas.md](changes-and-deltas.md#provenance)).
+Requirements that never shipped become one change in `shaping/`, with deltas against the new spec: `shaping/{feature}--{change}/`, named for what the change delivers. Its shaping document carries `x-amends: {feature}`, quotes each carried-forward requirement as written, links the archived originals and holds the provenance record ([change-shaping.md](change-shaping.md#provenance)).
 
 The change's delta lists everything it carries, as the delta contract requires ([changes-and-deltas.md](changes-and-deltas.md#format)):
 
@@ -140,9 +138,9 @@ Design documents under `docs/plans/` go the same way, their durable content to t
 
 ### 7. Retire artifacts with approval
 
-The maintainer approves each retirement. A document describing shipped behavior retires only once its content is in the feature spec. A plan or design document retires once its content is in a shaping document, an ADR or the log.
+Apply the [artifact retirement rules](artifact-retirement.md) for maintainer approval and where the artifact’s content must land first.
 
-Retiring an artifact deletes it in the modernization PR; Git keeps its content. List each retirement in the PR body for the maintainer to approve, and record it in the Modernized entry. The archived originals are not retired: they are the feature's first change.
+Record each retirement in the Modernized entry. Keep the archived originals as the feature's first change.
 
 Engineering references found along the way, such as architecture contracts, vendor notes and implementation notes, stay outside `docs/product/`. Move them to the project's engineering documentation if they sit inside it; a spec or TRD links them as external links.
 
@@ -183,49 +181,4 @@ The PR body holds the accounting, each mismatch with the maintainer's ruling, an
 
 When the project tracks changes on a board, the change carried forward gets an item in Shaping after the modernization PR merges, which puts its shaping directory on the default branch, and only once the maintainer approves the board write ([board-mapping.md](board-mapping.md#board-moves); `SKILL.md`, GitHub Writes).
 
-## Worked example
-
-The `event-reminders` feature of a shared-calendar product reminds members before events on a calendar they share. Under 0.1.0 its folder holds a PRD and a TRD, both `**Status:** Implemented` and created 2026-04-20, each with a two-row changelog; story `US-001`; and `scenarios/event-reminders.feature`. `docs/plans/2026-04-22-event-reminders.md` is the committed implementation plan. `docs/product/AGENTS.md` and `README.md` are as 0.1.0 installed them, with the project's own conventions added; setup rewrites them from the current templates and keeps those conventions. A second 0.1.0 folder, `features/calendar-sharing/`, waits for its own modernization PR; this PR's checks name it with `--pending`, and its PRD has no `**Created:**` header, so its archive will take the date of its changelog's initial row, 2026-03-02. The event-reminders PRD lists four requirements:
-
-| ID | Requirement | What the code does |
-|----|-------------|--------------------|
-| FR-1 | A push notification before each event | Shipped |
-| FR-2 | The reminder arrives 30 minutes before the event starts | Sends it 10 minutes before |
-| FR-3 | No reminder for a declined event | Shipped |
-| FR-4 | SMS for members without the app | Never shipped |
-
-Its Problem section also cites a March 2026 survey and says competing shared-calendar apps remind only the event's creator.
-
-**1. Archive.** The PRD and TRD move unchanged to `features/event-reminders/changes/archive/2026-04-20-initial/`.
-
-**2. Derive.** `event-reminders-spec.md` and the facet spec `reminders.md` state FR-1, FR-2 and FR-3, with their original IDs. `US-001` and `scenarios/event-reminders.feature` both assert the 30-minute lead time, and both hold an SMS item that never shipped: an unchecked acceptance criterion and a scenario. They reach the feature root with the FR-2 ruling applied and the SMS items split off to the change in step 4. Nothing about SMS reaches the feature spec.
-
-**3. Rule.** FR-2 is a mismatch. The plan records a usability test in which five of six testers had forgotten a reminder that arrived 30 minutes ahead. The maintainer rules the code right, and FR-2 reads "The reminder arrives 10 minutes before the event starts." The ruling applies to `US-001`'s criterion and the lead-time scenario, which state 10 minutes and 13:50. The ruling is a Decision entry; it is not consequential, so no ADR.
-
-**4. Carry forward.** FR-4 starts `shaping/event-reminders--sms-reminders/`: a shaping document that quotes FR-4 and the PRD's privacy note, a draft delta that adds the requirement as FR-5, since FR-4 stays with the archive, and the split `US-001` and scenario file, each with its SMS item added back and listed in the delta as a `MODIFIED` whole-file unit. The PRD's open question on SMS consent, OQ-1, moves to the shaping document's Open Questions table, and the link to it from `US-001`'s SMS criterion is rebased from `../PRD.md#oq-1` to `../sms-reminders.md#oq-1`. The TRD's link to the question, `PRD.md#oq-1`, still resolves in the archive. `calendar-sharing`'s PRD keeps its 0.1.0 Open Questions table; the open-questions commands skip it, named with `--pending`. The change is not ratified; it needs its own promotion PR.
-
-**5. Convert.** The four changelog rows become four Recorded in 0.1.0 entries under 2026-04-20 and 2026-05-11. The survey and the competitor detail go to `research/2026-03-16-reminder-survey.md`.
-
-**6. Move plans out.** The plan's lead-time finding is already the ruling's reason, and its note that the SMS provider contract was never signed goes to the shaping document.
-
-**7. Retire.** The maintainer approves retiring the plan, and the modernization PR, #160, deletes it. The log ends:
-
-```markdown
-## 2026-12-02
-
-- **Decision:** FR-2 reminder lead time
-  - Mismatch: The original PRD says the reminder arrives 30 minutes before the event starts; the shipped code sends it 10 minutes before.
-  - Ruling: The code is right. FR-2, `US-001` and the lead-time scenario state the 10-minute lead time.
-  - Reason: In a usability test on 2026-04-28, five of six testers had forgotten a reminder that arrived 30 minutes ahead by the time the event started.
-  - Ruled by: the maintainer, in modernization PR #160
-- **Modernized:** event-reminders
-  - Archive: [2026-04-20-initial](changes/archive/2026-04-20-initial/), the original PRD and TRD, byte for byte and without front matter
-  - Feature spec: FR-1, FR-2 and FR-3 in `reminders.md`, derived from the shipped code and the original documents; `stories/US-001-get-reminded.md` and `scenarios/event-reminders.feature` at the feature root, with the FR-2 ruling applied and without the SMS criterion and scenario
-  - Carried forward: FR-4, SMS reminders, never shipped, with the SMS criterion of `US-001` and the SMS scenario. It starts the change `shaping/event-reminders--sms-reminders/`; its approval under 0.1.0 does not carry over.
-  - Open questions: the PRD's OQ-1, on SMS consent, moved to the shaping document as its OQ-1; the link from `US-001` was rebased
-  - Research: the March 2026 survey and the comparison with competing apps went to `research/2026-03-16-reminder-survey.md`
-  - Retired: `docs/plans/2026-04-22-event-reminders.md`, once its lead-time finding was in the FR-2 decision and its SMS note in the shaping document. The maintainer approved the retirement in modernization PR #160.
-  - Links: modernization PR #160
-```
-
-The skill's test fixture, `tests/fixtures/modernization/`, holds this example before and after, and `tests/modernization.bats` checks the result.
+For an optional example, see [a folder with shipped and unbuilt work](modernization-example.md).

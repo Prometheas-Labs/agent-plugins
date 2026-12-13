@@ -10,7 +10,7 @@ The loop takes one question at a time. Never batch decisions: each question gets
 
 ### 1. Enumerate
 
-List the questions to triage. While feature folders written with 0.1.0 await modernization, every command here runs with one `--pending` for each of them, as the check that started the loop did ([While modernization is in progress](open-questions.md#while-modernization-is-in-progress)):
+List the questions to triage. While feature folders written with 0.1.0 await modernization, every command here runs with one `--pending` for each of them, as the check that started the loop did ([While modernization is in progress](open-question-conversion.md)):
 
 - For a check point, the questions that hold the change there: `python3 "<skill-dir>/scripts/open-questions.py" blocking docs/product {feature}/{change} --level <level>`.
 - For a wider pass, the generated index in `docs/product/open-questions.md`.
@@ -54,7 +54,7 @@ Apply only what the maintainer approves.
 |------------|--------|
 | Chooses a technology | [tech-decisions.md](tech-decisions.md) |
 | Makes a claim about a law, regulation or standard | [compliance-research.md](compliance-research.md) |
-| Changes the meaning of a ratified document | [Changing a ratified change](changes-and-deltas.md#changing-a-ratified-change): it is a revision of the change, drafted in `shaping/`, not an edit to the ratified document |
+| Changes the meaning of a ratified document | [Changing a ratified change](change-shaping.md#changing-a-ratified-change): it is a revision of the change, drafted in `shaping/`, not an edit to the ratified document |
 
 **Kept open.** Set its **Blocking level** and **Resolution** cells.
 

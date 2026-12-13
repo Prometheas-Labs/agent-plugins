@@ -1,6 +1,6 @@
 # Feature Bundles
 
-Load this reference when you create, read or change anything under `docs/product/features/`: a feature spec, a change waiting to ship, the feature log or the lineage log. How changes are drafted, checked and canonized is in [changes-and-deltas.md](changes-and-deltas.md). Terms follow the skill's glossary, [CONTEXT.md](../CONTEXT.md).
+Load this reference when you create, read or change anything under `docs/product/features/`: a feature spec, a change waiting to ship, the feature log or the lineage log. Follow the links for [change shaping](change-shaping.md), [delta format](changes-and-deltas.md), [delta checks](delta-checks.md) and [canonization](canonization.md) when you reach those steps. Terms follow the skill's glossary, [CONTEXT.md](../CONTEXT.md).
 
 ## The product bundle
 
