@@ -140,7 +140,7 @@ Design documents under `docs/plans/` go the same way, their durable content to t
 
 Apply the [artifact retirement rules](artifact-retirement.md) for maintainer approval and where the artifact’s content must land first.
 
-Retiring an artifact deletes it in the modernization PR; Git keeps its content. List each retirement in the PR body for the maintainer to approve, and record it in the Modernized entry. The archived originals are not retired: they are the feature's first change.
+Record each retirement in the Modernized entry. Keep the archived originals as the feature's first change.
 
 Engineering references found along the way, such as architecture contracts, vendor notes and implementation notes, stay outside `docs/product/`. Move them to the project's engineering documentation if they sit inside it; a spec or TRD links them as external links.
 

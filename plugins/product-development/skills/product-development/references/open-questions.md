@@ -172,6 +172,10 @@ Regenerate the index in the same PR that adds, defers, answers or moves a questi
 - copies each question's text, with its relative links rewritten to resolve from the register;
 - refuses to run if a link in the index would not resolve, to its file or to the heading or HTML anchor it names.
 
+## While modernization is in progress
+
+For commands with pending 0.1.0 folders, follow [Pending 0.1.0 Open Questions](open-question-conversion.md). At a gate, also apply the [manual check](open-question-checks.md#pending-010-tables).
+
 ## Worked example
 
 One question on the change `invite-expiry` to the `shared-calendars` feature, from creation through deferral to its answer.

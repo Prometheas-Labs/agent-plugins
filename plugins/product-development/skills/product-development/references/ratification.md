@@ -44,9 +44,7 @@ Run these before the promotion PR is opened, and put each result in its body. Ru
 
 Follow the [promotion move](change-shaping.md#change-directory).
 
-It also lists each app-local scenario file under `apps/{surface}/docs/features/{feature}/scenarios/` that the change adds or changes, so the maintainer ratifies surface-specific scenarios with the rest of the change.
-
-If the project uses GitHub Projects, apply its [closing-references check](board-mapping-github-projects.md#closing-references).
+List each app-local scenario file under `apps/{surface}/docs/features/{feature}/scenarios/` that the change adds or changes, so the maintainer ratifies surface-specific scenarios with the rest of the change.
 
 Before you open the PR, show the maintainer the PR body and wait for their approval, as for every [write to GitHub](../SKILL.md#github-writes). The maintainer reviews the PR and orders or combines any overlapping changes.
 
@@ -75,6 +73,8 @@ A promotion PR body carries:
 <each file under `apps/{surface}/docs/features/{feature}/scenarios/` the change adds or changes, or "none">
 ```
 
+When the promotion PR opens or reopens, run the [closing-references check](board-mapping-github-projects.md#closing-references) if the project uses GitHub Projects.
+
 ## 2. Check again before the merge
 
 Just before the maintainer merges, run the overlap check and the design-level check again, against the PR's final head and the current `features/` tree:
@@ -85,6 +85,8 @@ Just before the maintainer merges, run the overlap check and the design-level ch
 4. Record the commit and both results in the PR.
 
 A new overlap or a newly open design-level question goes back to the maintainer, who orders or combines the changes, or settles or defers the question, before the merge.
+
+If the project uses GitHub Projects, rerun the [closing-references check](board-mapping-github-projects.md#closing-references) just before the merge. It must pass before the maintainer merges.
 
 ## 3. Merge
 
