@@ -1,0 +1,72 @@
+name: Tests
+
+# Keep the command matrix in sync with "Running Tests" in docs/development.md.
+
+on:
+  # No branch filter: pull requests into any base branch run the suites.
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Runs for one pull request share a group, so a new commit cancels the
+# superseded run. Each push to main gets its own group, keyed by run ID: in a
+# shared group, a later push would cancel a push run still waiting in the queue.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  command-list:
+    name: CI command list
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compare documented and scheduled commands
+        run: nix develop -c python3 .github/scripts/check-ci-commands.py
+
+  suites:
+    name: ${{ matrix.command }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        command:
+          - bats tests/marketplace-package.bats
+          - python3 plugins/product-development/tools/lint-docs.py
+          - bats plugins/product-development/tests/lint-docs.bats
+          - bats plugins/product-development/tests/plugin-package.bats
+          - bats plugins/product-development/skills/product-development/tests/init.bats
+          - bats plugins/product-development/skills/product-development/tests/feature-evolution.bats
+          - bats plugins/product-development/skills/product-development/tests/open-questions.bats
+          - bats plugins/product-development/skills/product-development/tests/board-mapping.bats
+          - bats plugins/product-development/skills/product-development/tests/okf-profile.bats
+          - bats plugins/product-development/skills/product-development/tests/lifecycle-review-handoff.bats
+          - bats plugins/product-development/skills/product-development/tests/canonization.bats
+          - bats plugins/product-development/skills/product-development/tests/feature-tags.bats
+          - bats plugins/product-development/skills/product-development/tests/modernization.bats
+          - bats plugins/product-development/skills/product-development/tests/retrofit.bats
+          - bats plugins/delivery-engineering/tests/plugin-package.bats
+          - bats plugins/okf-bundle/tests/plugin-package.bats
+          - bats plugins/branch-guard/tests
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run command
+        shell: bash
+        env:
+          CHECK_COMMAND: ${{ matrix.command }}
+        run: |
+          read -r -a command <<< "$CHECK_COMMAND"
+          nix develop -c "${command[@]}"
